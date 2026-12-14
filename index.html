@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#182BA6">
+<title>Ожидание заказов в час пик · Drinkit, Шаболовка</title>
+<meta name="description" content="Проект по методу А3 в кофейне Drinkit на Шаболовке: видео, замеры, схема спагетти, интервью и источники.">
+<meta property="og:title" content="Ожидание заказов в час пик · Drinkit, Шаболовка">
+<meta property="og:description" content="Видео, замеры, схема спагетти и интервью, на которых построен проект.">
+<meta property="og:image" content="assets/img/spaghetti.jpg">
+<script>document.documentElement.className='js';</script>
+<style>
+@font-face{font-family:"Rubik";src:url(assets/fonts/Rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Nunito";src:url(assets/fonts/Nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{
+  --blue:#182BA6;--ink:#1A1F3D;--navy:#1D2D65;--muted:#5B6494;--lilac:#B9B4F0;--pale:#F1F0FC;
+  --orange:#E07A1F;--mid:#6E67DD;--hair:#D9D7F0;--ring:#3A4FC8;--white:#fff;
+  --head:"Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --w:980px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.55 var(--body);color:var(--ink);background:#fff}
+img,video{max-width:100%;display:block}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--head);margin:0;color:var(--ink);letter-spacing:-.01em}
+h2{font-size:clamp(26px,5.4vw,38px);font-weight:600;line-height:1.15}
+h3{font-size:20px;font-weight:600;line-height:1.25}
+p{margin:0 0 .8em}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
+.lead{font-size:18px;color:var(--muted);max-width:62ch}
+.note{font-size:14.5px;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.bar-top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+.bar-top .wrap{display:flex;align-items:center;gap:18px;height:52px}
+.bar-top b{font:600 15px var(--head);color:var(--blue);white-space:nowrap}
+.bar-top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.bar-top nav::-webkit-scrollbar{display:none}
+.bar-top nav a{font:500 14.5px var(--body);color:var(--ink);text-decoration:none;padding:7px 11px;border-radius:999px;white-space:nowrap}
+.bar-top nav a:hover{background:var(--pale)}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:44px 0 52px}
+.hero h1{color:#fff;font-weight:700;font-size:clamp(36px,9vw,68px);line-height:1.04;max-width:14ch}
+.hero .sub{color:#DAD8F7;font-size:18px;max-width:56ch;margin:18px 0 8px}
+.hero .team{color:#B9B4F0;font-size:15px;margin:0}
+.ruler{margin:36px 0 0;display:grid;gap:14px;max-width:760px}
+.ruler .row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
+.ruler .lab{font-size:15.5px;color:#E8E7FB}
+.ruler .val{font:600 22px var(--head);color:#fff}
+.ruler .track{grid-column:1/-1;height:14px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden}
+.ruler .track i{display:block;height:100%;width:var(--w);border-radius:7px;background:#fff;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.ruler .peak .track i{background:var(--orange)}
+.ruler .peak .val{color:#FFC48A}
+.ruler .calm .track i{background:var(--lilac)}
+.ruler .norm .track i{background:transparent;box-shadow:inset 0 0 0 2px #fff}
+.ruler .app .track i{background:repeating-linear-gradient(135deg,#fff 0 6px,rgba(255,255,255,.35) 6px 12px)}
+html.js .ruler .track i{width:0}
+html.js.go .ruler .track i{width:var(--w)}
+html.js.go .ruler .row:nth-child(2) i{transition-delay:.12s}
+html.js.go .ruler .row:nth-child(3) i{transition-delay:.24s}
+html.js.go .ruler .row:nth-child(4) i{transition-delay:.36s}
+html.js.go .ruler .row:nth-child(5) i{transition-delay:.48s}
+.hero .cta{display:inline-flex;gap:10px;align-items:center;margin-top:34px;background:#fff;color:var(--blue);font:600 16px var(--head);text-decoration:none;padding:13px 20px;border-radius:12px}
+.hero .cta:hover{background:var(--pale)}
+
+/* facts strip */
+.facts{background:var(--pale)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.facts .wrap>div{padding:22px 16px 22px 0}
+.facts .wrap>div+div{padding-left:20px;border-left:1px solid var(--hair)}
+.facts b{display:block;font:700 clamp(28px,6.5vw,44px)/1 var(--head);color:var(--blue)}
+.facts span{display:block;margin-top:8px;font-size:14.5px;color:var(--muted);line-height:1.35}
+
+/* sections */
+section{padding:56px 0}
+section.alt{background:var(--pale)}
+section h2{margin-bottom:10px}
+section .lead{margin-bottom:28px}
+.sub-h{margin:38px 0 8px}
+
+/* summary */
+.sum{display:grid;gap:0;grid-template-columns:1fr 1fr;border-top:1px solid var(--hair)}
+.sum>div{padding:20px 22px 20px 0;border-bottom:1px solid var(--hair)}
+.sum>div:nth-child(even){padding-left:22px;border-left:1px solid var(--hair)}
+.sum h3{margin-bottom:6px;color:var(--blue)}
+.sum p{margin:0;color:var(--ink)}
+
+/* video */
+.lvl{margin:30px 0 0}
+.lvl h3{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.lvl h3 i{width:12px;height:12px;border-radius:50%;background:var(--mid);display:inline-block}
+.lvl.mid h3 i{background:var(--lilac)}
+.lvl.peak h3 i{background:var(--orange)}
+.vgrid{display:grid;gap:18px;margin-top:14px}
+.vgrid.two{grid-template-columns:1fr 1fr}
+figure{margin:0}
+.vid video{width:100%;border-radius:12px;background:#0d1030;aspect-ratio:auto}
+figcaption{font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+figcaption b{color:var(--ink);font-weight:700}
+
+/* tables */
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{font:600 13.5px var(--body);color:var(--muted);text-align:left;padding:9px 12px 9px 0;border-bottom:2px solid var(--ink)}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+td.r,th.r{text-align:right}
+tr.tot td{font-weight:700;border-bottom:0}
+.claims td:first-child{min-width:260px}
+.claims td:nth-child(2){min-width:130px;font-size:15px}
+.claims td:nth-child(3){min-width:130px;font-size:14.5px;color:var(--muted)}
+
+/* bars (light) */
+.hb{display:grid;gap:12px;margin:16px 0}
+.hb .r{display:grid;grid-template-columns:minmax(110px,170px) 1fr auto;gap:12px;align-items:center}
+.hb .r span{font-size:15.5px}
+.hb .r em{font:600 17px var(--head);font-style:normal;min-width:3.4em;text-align:right}
+.hb .t{height:12px;border-radius:6px;background:var(--hair);overflow:hidden}
+.hb .t i{display:block;height:100%;border-radius:6px;background:var(--blue);width:var(--w)}
+.hb .r.hi .t i{background:var(--orange)}
+.hb .r.soft .t i{background:var(--lilac)}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:12px 0 6px;font:600 14px var(--head)}
+.stack div{display:flex;align-items:center;padding-left:12px;white-space:nowrap}
+.stack .a{background:var(--lilac);color:var(--ink)}
+.stack .b{background:var(--orange);color:#fff}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.photo img{border-radius:12px;width:100%;height:auto}
+.sfig{overflow-x:auto;background:#fff;border-radius:12px;border:1px solid var(--hair)}
+.sfig img{width:100%;height:auto;min-width:820px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+
+/* steps */
+ol.path{list-style:none;margin:16px 0;padding:0;counter-reset:s;display:grid;gap:0}
+ol.path li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--hair)}
+ol.path li::before{content:counter(s);grid-row:1/3;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:600 15px/30px var(--head);text-align:center}
+ol.path li b{font:600 17px var(--head)}
+ol.path li span{color:var(--muted);font-size:15.5px}
+ol.path li em{font-style:normal;color:var(--ink);font-size:15.5px}
+
+/* lists */
+ul.pts{margin:10px 0 0;padding-left:1.15em}
+ul.pts li{margin:0 0 8px}
+.callout{background:var(--pale);border-radius:14px;padding:18px 20px;margin:18px 0}
+section.alt .callout{background:#fff}
+.callout p:last-child{margin:0}
+.whys{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px;counter-reset:w}
+.whys li{counter-increment:w;padding-left:38px;position:relative}
+.whys li::before{content:counter(w);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);font:600 14px/22px var(--head);text-align:center}
+
+/* interviews */
+.quotes{display:grid;gap:14px;margin:6px 0 26px}
+blockquote{margin:0;padding:0 0 0 18px;border-left:3px solid var(--lilac);font-size:19px;line-height:1.4;font-family:var(--head);font-weight:400;color:var(--ink)}
+blockquote small{display:block;margin-top:5px;font:400 14px var(--body);color:var(--muted)}
+details.int{border-top:1px solid var(--hair)}
+details.int:last-of-type{border-bottom:1px solid var(--hair)}
+details.int summary{list-style:none;cursor:pointer;padding:18px 36px 18px 0;position:relative}
+details.int summary::-webkit-details-marker{display:none}
+details.int summary::after{content:"";position:absolute;right:6px;top:26px;width:10px;height:10px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);transition:transform .2s}
+details.int[open] summary::after{transform:rotate(-135deg);top:30px}
+details.int summary b{display:block;font:600 20px var(--head)}
+details.int summary span{color:var(--muted);font-size:15px}
+.chat{padding:4px 0 24px;display:grid;gap:12px;max-width:720px}
+.u{padding:12px 16px;border-radius:14px;background:var(--pale);max-width:92%}
+.u.q{background:#fff;border:1px solid var(--hair)}
+.u.a{margin-left:auto}
+.u p{margin:6px 0 0;font-size:16px}
+.uh{display:flex;gap:10px;align-items:baseline;font-size:13.5px;color:var(--muted)}
+.uh b{color:var(--blue);font-weight:700}
+.u:target,.u.flash{outline:3px solid var(--orange);outline-offset:2px}
+section.alt .u.a{background:#fff}
+section.alt .u.q{background:var(--pale)}
+
+.limits li{margin-bottom:8px}
+footer{background:var(--ink);color:#C9C7EA;padding:36px 0 44px;font-size:15px}
+footer a{color:#fff}
+footer p{margin:0 0 8px;max-width:70ch}
+
+@media (max-width:760px){
+  body{font-size:16.5px}
+  .bar-top b{display:none}
+  .bar-top nav{margin-left:-8px}
+  .sum{grid-template-columns:1fr}
+  .sum>div:nth-child(even){padding-left:0;border-left:0}
+  .vgrid.two,.two-col,.gal{grid-template-columns:1fr}
+  .facts .wrap{grid-template-columns:1fr}
+  .facts .wrap>div+div{padding-left:0;border-left:0;border-top:1px solid var(--hair)}
+  .facts .wrap>div{display:flex;gap:16px;align-items:baseline;padding:14px 0}
+  .facts b{min-width:3.2em;font-size:32px}
+  .facts span{margin:0}
+  .hb .r{grid-template-columns:1fr auto}
+  .hb .r .t{grid-column:1/-1;order:3}
+  section{padding:44px 0}
+  .u{max-width:100%}
+}
+@media (max-width:760px){
+  .claims table,.claims tbody,.claims tr,.claims td{display:block}
+  .claims thead{display:none}
+  .claims tr{padding:14px 0;border-bottom:1px solid var(--hair)}
+  .claims td{border:0;padding:0;min-width:0!important}
+  .claims td:nth-child(2){margin-top:6px;font-size:14.5px;color:var(--ink)}
+  .claims td:nth-child(2)::before{content:"Источник: ";color:var(--muted)}
+  .claims td:nth-child(3)::before{content:"Статус: "}
+  .claims td:nth-child(3){margin-top:2px}
+  .tw.claims{overflow:visible}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ruler .track i{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="bar-top">
+  <div class="wrap">
+    <b>Drinkit · Шаболовка, 24</b>
+    <nav aria-label="Разделы">
+      <a href="#video">Видео</a>
+      <a href="#measure">Замеры</a>
+      <a href="#scheme">Схема</a>
+      <a href="#interviews">Интервью</a>
+      <a href="#analysis">Анализ</a>
+      <a href="#sources">Источники</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <h1>Ожидание заказов в час пик</h1>
+    <p class="sub">Проект по методу А3 в кофейне Drinkit на Шаболовке, 24. Здесь материалы, на которых он построен: видео, замеры, схема спагетти, интервью.</p>
+    <p class="team">Максимов Артём, Карташян Гор, Лысюк Антонина, Мнацаканян Артур, Асенов Куаныш · Высшая школа бизнеса НИУ ВШЭ, «Операционный менеджмент и управление процессами», декабрь 2026</p>
+
+    <div class="ruler" role="group" aria-label="Время заказа в минутах: спокойное время 1:47, норматив 5:00, час пик 6:47, приложение показывает 10:00, заказ 14 декабря 11:30">
+      <div class="row calm"><span class="lab">Спокойное время, 5 замеров</span><span class="val num">1:47</span><div class="track"><i style="--w:14.9%"></i></div></div>
+      <div class="row norm"><span class="lab">Норматив в системе</span><span class="val num">5:00</span><div class="track"><i style="--w:41.7%"></i></div></div>
+      <div class="row peak"><span class="lab">Час пик, 4 замера</span><span class="val num">6:47</span><div class="track"><i style="--w:56.5%"></i></div></div>
+      <div class="row app"><span class="lab">Что показывает приложение в пик</span><span class="val num">10:00</span><div class="track"><i style="--w:83.3%"></i></div></div>
+      <div class="row"><span class="lab">Наш заказ 14 декабря, один напиток</span><span class="val num">11:30</span><div class="track"><i style="--w:95.8%"></i></div></div>
+    </div>
+
+    <a class="cta" href="drinkit-ozhidanie-zakazov.pdf">Скачать презентацию, PDF</a>
+  </div>
+</div>
+
+<div class="facts" aria-label="Главные цифры">
+  <div class="wrap">
+    <div><b class="num">3,8×</b><span>в пик заказ идёт дольше, чем в спокойное время</span></div>
+    <div><b class="num">14,6%</b><span>долгих заказов по табло за 7–9 декабря: 261 из 1789</span></div>
+    <div><b class="num">≈600</b><span>заказов в день по табло при расчётных 300</span></div>
+  </div>
+</div>
+
+<section id="summary">
+  <div class="wrap">
+    <h2>Что мы нашли</h2>
+    <p class="lead">Коротко то, что в презентации. Ниже по разделам видно, откуда взяты цифры.</p>
+    <div class="sum">
+      <div><h3>Проблема</h3><p>В пик заказ готовят 6:47 вместо 5:00, в 3,8 раза дольше спокойного времени. 261 из 1789 заказов (14,6%) долгие.</p></div>
+      <div><h3>Причины</h3><p>Заказов вдвое больше расчётного: около 600 в день вместо 300. Мощность съедают переделки (около 7 из 100) и теснота у кофемашины.</p></div>
+      <div><h3>Меры</h3><p>Сверка заказа перед закрытием стакана; пиковый режим с ролями и быстрой линией; загрузка кофейни в приложении.</p></div>
+      <div><h3>Цель на 4 недели</h3><p>Долгих заказов 10% вместо 14,6%, время заказа в пик 5:00 вместо 6:47.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="video" class="alt">
+  <div class="wrap">
+    <h2>Видео</h2>
+    <p class="lead">Пять коротких записей бара при разной нагрузке. Звук убран. На крупных планах лица скрыты кадрированием, на записях камеры сверху лиц не разобрать. Дата в углу кадра у камеры не настроена и не показывает дату съёмки.</p>
+
+    <div class="lvl calm">
+      <h3><i></i>Спокойное время</h3>
+      <p class="note">Один человек делает напиток целиком.</p>
+      <div class="vgrid">
+        <figure class="vid"><video controls preload="none" playsinline poster="assets/video/calm_one_drink.jpg" src="assets/video/calm_one_drink.mp4"></video>
+        <figcaption><b>Один напиток, 1 мин 19 с.</b> Напиток заказали и сразу сняли, как его делают. Всё на одной станции: эспрессо и молоко. Это длина записи, а не время от оплаты до выдачи.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="lvl mid">
+      <h3><i></i>Средняя нагрузка</h3>
+      <p class="note">Около 60–70% от пика, оценка команды.</p>
+      <div class="vgrid two">
+        <figure class="vid"><video controls preload="none" playsinline poster="assets/video/mid_load_bar.jpg" src="assets/video/mid_load_bar.mp4"></video>
+        <figcaption><b>Бар, 16 с.</b> Бар с задней стороны, в кадре спины сотрудников. Начало ролика убрано, чтобы не показывать лица.</figcaption></figure>
+        <figure class="vid"><video controls preload="none" playsinline poster="assets/video/mid_load_station.jpg" src="assets/video/mid_load_station.mp4"></video>
+        <figcaption><b>Станция, 20 с.</b> Руки и оборудование на соседней станции. Лица скрыты кадрированием.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="lvl peak">
+      <h3><i></i>Пик</h3>
+      <p class="note">С 12:00 до 16:00. По словам управляющей, в смене 8–9 человек, у каждого своя часть напитка.</p>
+      <div class="vgrid two">
+        <figure class="vid"><video controls preload="none" playsinline poster="assets/video/cctv1_peak.jpg" src="assets/video/cctv1_peak.mp4"></video>
+        <figcaption><b>Камера над баром, 7 мин 50 с.</b> Видно, как много людей работает на малом пространстве.</figcaption></figure>
+        <figure class="vid"><video controls preload="none" playsinline poster="assets/video/cctv2_peak.jpg" src="assets/video/cctv2_peak.mp4"></video>
+        <figcaption><b>Камера над баром, вторая запись, 5 мин 17 с.</b> Ещё один час пика: люди у станций, ячейки выдачи в центре кадра.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="measure">
+  <div class="wrap">
+    <h2>Замеры</h2>
+    <p class="lead">Цифры из презентации. Выборки в пик пока маленькие, поэтому рядом всегда указано, сколько замеров.</p>
+
+    <h3 id="timing" class="sub-h">Хронометраж заказа</h3>
+    <p class="note">Время от заказа до выдачи, мин:сек. Засекали члены команды.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Условия</th><th>Замеры</th><th class="r">Среднее</th><th class="r">Замеров</th></tr></thead>
+      <tbody>
+      <tr><td>Спокойное время</td><td class="num">1:19*, 1:30, 1:50, 1:55, 2:20</td><td class="r num"><b>1:47</b></td><td class="r">5</td></tr>
+      <tr><td>Час пик</td><td class="num">4:35, 5:33, 7:12, 9:48</td><td class="r num"><b>6:47</b></td><td class="r">4</td></tr>
+      </tbody></table></div>
+    <p class="note">* 1:19 — запись одного напитка, а не всего заказа. Без неё среднее в спокойное время 1:54, и пик дольше в 3,6 раза.</p>
+    <div class="stack" role="img" aria-label="Час пик 6:47: обработка 1:47 и ожидание 5:00"><div class="a" style="width:26.3%">1:47</div><div class="b" style="width:73.7%">ожидание 5:00</div></div>
+    <p class="note">Светлая часть — обработка заказа, как в спокойное время. Оранжевая — ожидание, около 74% времени заказа в пик. Это оценка: пик минус спокойное время.</p>
+
+    <h3 id="obs" class="sub-h">14 декабря на точке</h3>
+    <div class="two-col">
+      <div>
+        <ul class="pts">
+          <li>Наш заказ из одного напитка делали <b>11,5 минуты</b>, приложение показывало 10.</li>
+          <li>На табло в работе <b>16–20 заказов</b> одновременно, в «Готовы» 4–8.</li>
+          <li>Ячеек выдачи 12, семь из них заняты напитками и едой.</li>
+          <li>Заказ № 164 лежал в «Готовы» больше 10 минут (видео табло 9 декабря, запись не публикуем).</li>
+          <li>У бара 5–6 человек плечом к плечу, гости ждут у выдачи.</li>
+        </ul>
+      </div>
+      <figure class="photo"><img src="assets/img/cells-1412.jpg" alt="Ячейки выдачи, заняты напитками и едой, 14 декабря" loading="lazy"><figcaption>Ячейки выдачи, 14 декабря. Лиц на фото нет.</figcaption></figure>
+    </div>
+
+    <h3 id="board" class="sub-h">Табло по дням</h3>
+    <p class="note">Заказы и «долгие» заказы по данным табло за 7–9 декабря.</p>
+    <div class="tw"><table>
+      <thead><tr><th>День</th><th class="r">Заказов</th><th class="r">Долгих</th><th class="r">Доля</th></tr></thead>
+      <tbody>
+      <tr><td>Пн 7.12</td><td class="r num">594</td><td class="r num">86</td><td class="r num">14,5%</td></tr>
+      <tr><td>Вт 8.12</td><td class="r num">577</td><td class="r num">122</td><td class="r num">21,1%</td></tr>
+      <tr><td>Ср 9.12</td><td class="r num">618</td><td class="r num">53</td><td class="r num">8,6%</td></tr>
+      <tr class="tot"><td>Всего</td><td class="r num">1789</td><td class="r num">261</td><td class="r num">14,6%</td></tr>
+      </tbody></table></div>
+    <div class="hb" role="img" aria-label="Доля долгих заказов: 7.12 14,5%, 8.12 21,1%, 9.12 8,6%, в среднем 14,6%">
+      <div class="r"><span>7.12</span><em class="num">14,5%</em><div class="t"><i style="--w:58%"></i></div></div>
+      <div class="r hi"><span>8.12</span><em class="num">21,1%</em><div class="t"><i style="--w:84.4%"></i></div></div>
+      <div class="r soft"><span>9.12</span><em class="num">8,6%</em><div class="t"><i style="--w:34.4%"></i></div></div>
+    </div>
+    <p>Заказов в день почти поровну (577–618), а доля долгих различается в 2,5 раза. Управляющая называет нормой около 10% долгих: это ближе к лучшему дню (8,6%), чем к среднему (14,6%). Данные по часам мы запросим отдельно.</p>
+
+    <h3 id="reviews" class="sub-h">Отзывы: на что жалуются</h3>
+    <p class="note">Негативные теги в отзывах, 9 заказов. Три темы дают 11 из 14 упоминаний, 79%.</p>
+    <div class="hb" role="img" aria-label="Упоминания: не учли пожелания 5, ошиблись в заказе 3, вкус 3, недогрели 2, сервис 1, скорость 0">
+      <div class="r hi"><span>Не учли пожелания</span><em class="num">5</em><div class="t"><i style="--w:100%"></i></div></div>
+      <div class="r hi"><span>Ошиблись в заказе</span><em class="num">3</em><div class="t"><i style="--w:60%"></i></div></div>
+      <div class="r hi"><span>Вкус</span><em class="num">3</em><div class="t"><i style="--w:60%"></i></div></div>
+      <div class="r"><span>Недогрели</span><em class="num">2</em><div class="t"><i style="--w:40%"></i></div></div>
+      <div class="r"><span>Сервис</span><em class="num">1</em><div class="t"><i style="--w:20%"></i></div></div>
+      <div class="r"><span>Скорость</span><em class="num">0</em><div class="t"><i style="--w:0%"></i></div></div>
+    </div>
+    <p class="note">Жалоб на скорость в отзывах нет: гости недовольны переделками и ошибками, а не самим ожиданием.</p>
+
+    <h3 class="sub-h">Путь заказа</h3>
+    <ol class="path">
+      <li><b>Заказ и оплата</b><span>Гость заказывает в приложении или на киоске.</span></li>
+      <li><b>Очередь на табло</b><span>Заказ попадает в «В работе». До 20 заказов одновременно, табло листает четыре страницы.</span></li>
+      <li><b>Приготовление</b><span>Бариста готовит напиток на баре. Переделки около 7 из 100, много стажёров.</span></li>
+      <li><b>Ячейка выдачи</b><span>Напиток закрывают, подписывают, ставят в ячейку. Ячеек 12, их занимают напитки и еда.</span></li>
+      <li><b>Выдача гостю</b><span>Гость находит свой номер и забирает. У стойки 4–6 гостей.</span></li>
+    </ol>
+    <p class="note">Весь путь: 1:47 в спокойное время и 6:47 в час пик.</p>
+  </div>
+</section>
+
+<section id="scheme" class="alt">
+  <div class="wrap">
+    <h2>Схема спагетти</h2>
+    <p class="lead">Маршрут бариста по бару для двух групп напитков. Схема сделана по методичке и семинару: план помещения, оборудование, путь каждого напитка своим цветом, расстояния рядом.</p>
+    <figure><div class="sfig"><img src="assets/img/spaghetti.jpg" alt="План бара, вид сверху, и схема спагетти: путь бариста для латте и для капучино с американо, красным отмечены узкое место и совмещение траекторий" width="1975" height="807" loading="lazy"></div>
+    <figcaption>План бара, вид сверху. Ориентир по фото, расстояния оценены. Красными отмечены узкое место и совмещение траекторий. <a href="assets/img/spaghetti.png" target="_blank" rel="noopener">Открыть схему крупно</a></figcaption></figure>
+
+    <div class="two-col" style="margin-top:26px">
+      <div>
+        <h3>Латте с сиропом</h3>
+        <div class="tw"><table><tbody>
+          <tr><td class="num">1–2</td><td>Сиропы → кофемолки</td><td class="r num">≈ 4 м</td></tr>
+          <tr><td class="num">2–3</td><td>Кофемолки → машина</td><td class="r num">≈ 2 м</td></tr>
+          <tr><td class="num">3–4</td><td>Машина → ячейки</td><td class="r num">≈ 2 м</td></tr>
+          <tr class="tot"><td></td><td>Итого</td><td class="r num">≈ 8 м</td></tr>
+        </tbody></table></div>
+      </div>
+      <div>
+        <h3>Капучино и американо</h3>
+        <div class="tw"><table><tbody>
+          <tr><td class="num">1–2</td><td>Кофемолки → машина</td><td class="r num">≈ 2 м</td></tr>
+          <tr><td class="num">2–3</td><td>Машина → ячейки</td><td class="r num">≈ 2 м</td></tr>
+          <tr class="tot"><td></td><td>Итого</td><td class="r num">≈ 4 м</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+
+    <ul class="pts">
+      <li>Латте проходит мимо кофемашины к кофемолкам и возвращается к ней. Маршруты сходятся у кофемашины и кофемолок.</li>
+      <li>В пик у машины 5–6 человек, это узкое место.</li>
+      <li>Решение (мера 2): у машины стоит бариста, а за сиропами и стаканами ходит помощник.</li>
+    </ul>
+    <div class="callout"><p><b>Как читать схему.</b> План нарисован по фотографиям бара, поэтому порядок оборудования и расстояния приблизительные. Маршруты нарисованы по порядку приготовления напитка, по участкам время не засекали. Замеры шагов и времени по участкам в пик остаются следующим шагом.</p></div>
+
+    <h3 class="sub-h">Бар на фото</h3>
+    <p class="note">Фото сделаны на точке, лиц на них нет.</p>
+    <div class="gal">
+      <figure class="photo"><img src="assets/img/machine.jpg" alt="Кофемашина и две кофемолки" loading="lazy"><figcaption><b>Кофемашина и кофемолки.</b> Сюда сходятся маршруты.</figcaption></figure>
+      <figure class="photo"><img src="assets/img/handout.jpg" alt="Выдача и ячейки" loading="lazy"><figcaption><b>Выдача и ячейки.</b> Двенадцать ячеек со светящейся подсветкой.</figcaption></figure>
+      <figure class="photo"><img src="assets/img/syrups.jpg" alt="Сиропы, стаканы и рабочий стол" loading="lazy"><figcaption><b>Сиропы, стаканы и рабочий стол.</b></figcaption></figure>
+      <figure class="photo"><img src="assets/img/left-bar.jpg" alt="Левая часть бара: мойка, аппарат, стаканы и сиропы" loading="lazy"><figcaption><b>Левая часть бара.</b> Мойка, аппарат, стаканы и сиропы.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="interviews">
+  <div class="wrap">
+    <h2>Интервью</h2>
+    <p class="lead">Три разговора: два с управляющей и один с бариста. Расшифровки сделаны автоматически и приведены как есть, в них есть неточности. «Интервьюер» — участник нашей команды.</p>
+
+    <div class="quotes">
+      <blockquote>Там время возрастает раза в три минимум.<small>Управляющая, интервью 1, 01:44</small></blockquote>
+      <blockquote>Очень много людей, особенно на таком маленьком пространстве, это скорее мешает.<small>Управляющая, интервью 1, 06:05</small></blockquote>
+      <blockquote>Мешают только периодические переделки заказов в связи с неправильно отданными заказами для гостя.<small>Бариста, интервью 3, 00:07</small></blockquote>
+    </div>
+
+    <details class="int" id="int1">
+      <summary><b>Интервью 1, управляющая, 6 мин 30 с</b><span>Норматив, пик, выдача и нагрузка</span></summary>
+      <div class="chat">
+<div class="u q" id="i1-0001"><div class="uh"><b>Интервьюер</b><time>00:01</time></div><p>Первое — как формируется время ожидания и кто его настраивает?</p></div>
+<div class="u a" id="i1-0006"><div class="uh"><b>Управляющая</b><time>00:06</time></div><p>У нас получается фиксированное время, оно всегда 5 минут. Вот. Это то, что установлено нашими айтишниками на один напиток. Да, на один напиток, чтобы он не шёл долгий заказ, отводится 5 минут. Вот. И единственное различие, что. У напитков у нас есть воронка, которая заваривается сама по себе минут восемь. Вот мне выделено 10 минут. Вот.</p></div>
+<div class="u a" id="i1-0027"><div class="uh"><b>Управляющая</b><time>00:27</time></div><p>И по, то есть само приложение никак не адаптировано на какой-то поток больших заказов, вот, оно всегда стабильно будет показывать 3 минуты в последнее время.</p></div>
+<div class="u q" id="i1-0036"><div class="uh"><b>Интервьюер</b><time>00:36</time></div><p>То есть, оно не учитывает заказы в зале и количество напитков в работе?</p></div>
+<div class="u a" id="i1-0042"><div class="uh"><b>Управляющая</b><time>00:42</time></div><p>Нет, он меня, к сожалению, не учитывает. Вот. И он приходит и сразу начинает отчисляться. Ой, когда заказ приходит на наш трекер. Вот. Он уже приходит, получается, за 5 минут, он сразу начинает, даже если ты не взял его в работу, время капает, что ты его уже делаешь. Вот. И вот это очень глупая система, но пока наши айтишники почему-то не придумали, что с ней сделать.</p></div>
+<div class="u q" id="i1-0105"><div class="uh"><b>Интервьюер</b><time>01:05</time></div><p>Интересно. Хорошо, спасибо. Какой средний разрыв между, как бы, обещанным временем и фактическим?</p></div>
+<div class="u a" id="i1-0113"><div class="uh"><b>Управляющая</b><time>01:13</time></div><p>А по разрыву, получается, если у нас нет пика пика, то есть пик считается, если у нас от четырёх заказов. То разрыва нет. Напитков. Вот. И это учитывает либо летнее время только холодные напитки, зимнее горячие. Вот. Если у нас получается четыре горячих напитка приходит леды уже считается мини-пиком. И если как раз вот у нас меньше заказов, то мы делаем даже меньше нормативного времени, то есть у нас уходит полторы минуты.</p></div>
+<div class="u a" id="i1-0144"><div class="uh"><b>Управляющая</b><time>01:44</time></div><p>Если заказов больше, вот, например, в обеденное время, когда у нас приходят заказы, то там время возрастает раза в три минимум.</p></div>
+<div class="u q" id="i1-0152"><div class="uh"><b>Интервьюер</b><time>01:52</time></div><p>Угу. А в какое это именно время? Какие часы максимальное время?</p></div>
+<div class="u a" id="i1-0155"><div class="uh"><b>Управляющая</b><time>01:55</time></div><p>Самое максимальное — с 12:00 до четырёх часов вечера. У нас. Получается, среднее время приготовления одного заказа — 7 минут.</p></div>
+<div class="u q" id="i1-0202"><div class="uh"><b>Интервьюер</b><time>02:02</time></div><p>Семь минут. Угу. Интересно. А сколько человек на смене в пик и вне пика?</p></div>
+<div class="u a" id="i1-0208"><div class="uh"><b>Управляющая</b><time>02:08</time></div><p>Вне пика у нас по пять человек. Вот. Во время пика у нас восемь-девять человек. У которого у каждого какая-то микрозадача, вот. Никто не делает целый напиток целиком. Вот, они все делают какую-то одну маленькую часть, чтобы процесс немножко становился быстрее. Да.</p></div>
+<div class="u q" id="i1-0228"><div class="uh"><b>Интервьюер</b><time>02:28</time></div><p>Есть ли отдельный человек для заказов на приложение? То есть он работает исключительно на заказы из приложения?</p></div>
+<div class="u a" id="i1-0234"><div class="uh"><b>Управляющая</b><time>02:34</time></div><p>Нет, у нас все заказы приходят. А мы не видим, как их заказали: через кассу, через киоск, через приложение.</p></div>
+<div class="u q" id="i1-0240"><div class="uh"><b>Интервьюер</b><time>02:40</time></div><p>А, то есть они просто приходят одинаково?</p></div>
+<div class="u a" id="i1-0242"><div class="uh"><b>Управляющая</b><time>02:42</time></div><p>Да, они приходят одинаково, и даже необязательно, чтобы они приходили. Иногда бывает такое, что задержалась оплата, и они приходят, даже не по очереди. То есть могут сначала более. Новые заказы в очереди впереди, чем более старые появляться.</p></div>
+<div class="u q" id="i1-0300"><div class="uh"><b>Интервьюер</b><time>03:00</time></div><p>Что чаще всего тормозит работу оборудования, нехватка людей, сложные напитки или ошибки?</p></div>
+<div class="u a" id="i1-0306"><div class="uh"><b>Управляющая</b><time>03:06</time></div><p>Чаще всего тормозит рабо-работу, это у нас мало пространства, именно в нашей катеме, она старая. Вот. И она рассчитывалась на поток 300 заказов в день. Вот. У нас получается около восьмисот заказов в день. И это немножко тормозит работу. Оборудование тормозит работу, потому что. У нас часто бывают проблемы с умной выдачей, которая отжимает сама по себе заказы, вот, и нам приходится... Это вот как раз наша выдача, когда мы ставим напитки.</p></div>
+<div class="u a" id="i1-0335"><div class="uh"><b>Управляющая</b><time>03:35</time></div><p>Вот. Она часто тормозит, не показывает ячейки или сама по себе отжимает заказы, когда появляются другие заказы, люди путают заказы. Вот. И нам приходится их переделывать с самого начала. А и это очень сильно тормозит всю эту работу, потому что у нас 100 таких заказов у нас где-то семь вот как раз улетает в улетают взять слово.</p></div>
+<div class="u q" id="i1-0400"><div class="uh"><b>Интервьюер</b><time>04:00</time></div><p>Как именно фиксируются наши заказы и в какой системе они? То есть, допустим, каждый заказ от того, как он был. Как бы заказом и отдан клиенту. Это время где-то фиксируется в какой-то системе.</p></div>
+<div class="u a" id="i1-0411"><div class="uh"><b>Управляющая</b><time>04:11</time></div><p>Да, у нас есть, получается, табло мотивации.&lt;/p&gt;&lt;p&gt;Там указано, сколько заказов было, среднее время, дизлайки, лайки, за что и почему. Вот. И там указано среднее время обслуживания, среднее время ожидания. Среднее время обслуживания — это с момента, как мы нажали, что заказ готовится до его отдачи, время ожидания — это с момента, как заказ поступил к нам в систему, и его отдали.</p></div>
+<div class="u q" id="i1-0436"><div class="uh"><b>Интервьюер</b><time>04:36</time></div><p>Что происходит, если заказ не успевают сделать вовремя? Есть ли компенсация или отмена?</p></div>
+<div class="u a" id="i1-0441"><div class="uh"><b>Управляющая</b><time>04:41</time></div><p>Да, есть. У нас получается, на нашей точке мы тоже это стараемся делать, но не всегда получается, потому что очень большой поток. Сразу прилетает прямо по пять-шесть страниц заказов и у каждого напитка пять минут. Вот. Но вообще мы стараемся компенсировать людям их ожидания, предлагать им какие-нибудь риски или отмены, вот карточки сервиса. Вот. То есть мы к этому очень лояльно относимся, понимаем, что люди. Пользуется нашими ещё сервисами нашей кофейни как раз для того, чтобы быстро сделать заказ, быстро получить и уйти вот в напиток.</p></div>
+<div class="u a" id="i1-0512"><div class="uh"><b>Управляющая</b><time>05:12</time></div><p>И мы понимаем, что люди расстраиваются, когда типа приходится ждать раз в три раза больше, чем положено.</p></div>
+<div class="u q" id="i1-0521"><div class="uh"><b>Интервьюер</b><time>05:21</time></div><p>Особо сложные заказы многосоставные. Есть ли какой-то особый порядок для их быстрого выполнения? Или они также каждый отдельный напиток из этого заказа готовится в таком же темпе, как если бы они были бы отдельно?</p></div>
+<div class="u a" id="i1-0532"><div class="uh"><b>Управляющая</b><time>05:32</time></div><p>Они также готовятся как отдельно. Вот. Единственное, что да, они готовятся также, как и обычные, то есть напитки, на них нету никаких. Никакого другого норматива и вот приготовления и всего остального.</p></div>
+<div class="u q" id="i1-0551"><div class="uh"><b>Интервьюер</b><time>05:51</time></div><p>Если как вы сказали за смену в часы пик, условно там восемь-девять человек, этого хватает именно по, скажем так, человекоресурсу? Или уже в этот момент возникает, как вы сказали, проблема места?</p></div>
+<div class="u a" id="i1-0605"><div class="uh"><b>Управляющая</b><time>06:05</time></div><p>Возникает проблема места человека ресурсом. Я-я считаю, что это даже много. Вот, потому что я уже управляющая была ещё в двух кофейнях, вот. И это очень много людей, особенно на таком маленьком пространстве, это скорее мешает. Вот. Но другого выхода мы пока не можем найти, потому что поставить ещё какое-то дополнительное оборудование нам просто негде. Вот. И поэтому это скорее очень мешает.</p></div>
+<div class="u q" id="i1-0630"><div class="uh"><b>Интервьюер</b><time>06:30</time></div><p>Понятно. В целом по вопросам у нас всё</p></div>
+      </div>
+    </details>
+    <details class="int" id="int2">
+      <summary><b>Интервью 2, управляющая, 2 мин 39 с</b><span>Что уже сделано в кофейне</span></summary>
+      <div class="chat">
+<div class="u q" id="i2-0001"><div class="uh"><b>Интервьюер</b><time>00:01</time></div><p>Благодаря чему удалось добиться за эти три месяца укращения времени приготовления долгих заказов в четыре раза?</p></div>
+<div class="u a" id="i2-0010"><div class="uh"><b>Управляющая</b><time>00:10</time></div><p>Во-первых, обученность команды, то есть у нас есть и такой показатель, как обученность людей, которые работают. Вот. Многие люди, которые сейчас работают, они пришли летом. Летом у нас сезонный спад заказов, потому что, ну, наши основные гости — это люди, которые учатся, вот, студенты. И мы нанимали ребят, которые не знали, как работать в потоке. И когда приходило по пять листов. Они делали их очень медленно, очень часто путались, очень часто неправильно приготавливали готовили заказы.</p></div>
+<div class="u a" id="i2-0038"><div class="uh"><b>Управляющая</b><time>00:38</time></div><p>Вот. Из-за этого нам приходилось переделывать, из-за этого опять возрастало время. Вот. И там появился, получается, новый лидер, новый управляющий кофейни. ...Который тоже пришёл из вне потоковых точек, и он не знал, как строилась, строится работа в потоковых точках.</p></div>
+<div class="u q" id="i2-0053"><div class="uh"><b>Интервьюер</b><time>00:53</time></div><p>Вот. Текучесть кадров происходит летом всегда?</p></div>
+<div class="u a" id="i2-0056"><div class="uh"><b>Управляющая</b><time>00:56</time></div><p>Ну нет, на самом деле текучесть у нас очень вот на этой точке очень хорошая. То есть у нас очень хороший показатель. Да, низкий, низкий. Просто там был такой, как сказать, текучесть была именно в плане того, что многие перешли на точку, которая открывалась, она была ближе к дому, и они как бы, ну, остались внутри компании франшизы, просто перешли на другую кофейню. Вот. И была очень низкая обученность команды, из-за этого нам приходилось.</p></div>
+<div class="u a" id="i2-0125"><div class="uh"><b>Управляющая</b><time>01:25</time></div><p>Её увеличивать. Вот. Был неопытный управляющий, который не знал, как работать. Опять же, мало места, и у нас не было второй кофе-машины. Сейчас у нас появилась мини-кофе-машина — это Versist, это первая такая машинка в России. Вот. Она. Она сама настраивает эспресса, вот, и она полностью делает всё сама. Но она делает не как кофейный автомат, всё сама, то есть она рожковая.</p></div>
+<div class="u a" id="i2-0150"><div class="uh"><b>Управляющая</b><time>01:50</time></div><p>То есть как точно такая же, как и обычные какие-то машины профессиональные рожковые. Вот, но за неё это всё делает, то есть там искусственный интеллект и всё-всё-всё остальное. То есть она это делает абсолютно сама. И из-за того, что теперь мы немножко разгрузили нашу правую кофе, стали заказы быстрее делаться. Вот. Потом мы пересмотрели дизлокации, то есть чем занимаются люди на смене.</p></div>
+<div class="u a" id="i2-0213"><div class="uh"><b>Управляющая</b><time>02:13</time></div><p>Вот, мы пришли вот к такому к такому стандарту, как сейчас. То есть мы считаем это одним из таких эталонных дислокаций. Потому что все знают, чем они занимаются, из-за этого меньше ошибок, вот, из-за этого быстрее время приготовления, вот, меньше мельтешения, которое тоже мешает, потому что все начинают нервничать, все начинают путаться, и это мешает выполнению заказов. Вот. И мы сократили также время обслуживания.</p></div>
+<div class="u a" id="i2-0239"><div class="uh"><b>Управляющая</b><time>02:39</time></div><p>И сейчас получается, со своей стороны, что я сделала за эти две недели, это вот минимизировала того, что люди слишком часто вне своего перерыва уходят, бросают работу, вот и оставляют это всё неопытным ребятам. Вот так.</p></div>
+      </div>
+    </details>
+    <details class="int" id="int3">
+      <summary><b>Интервью 3, бариста, около 2 мин</b><span>Что мешает в пик, стажёры, мотивация</span></summary>
+      <div class="chat">
+<div class="u q" id="i3-0000"><div class="uh"><b>Интервьюер</b><time>00:00</time></div><p>Что вам мешает вообще в целом во время процесса, во время работы в час пик?</p></div>
+<div class="u a" id="i3-0007"><div class="uh"><b>Бариста</b><time>00:07</time></div><p>Мешают только периодические переделки заказов в связи с неправильно отданными заказами для гостя.</p></div>
+<div class="u q" id="i3-0016"><div class="uh"><b>Интервьюер</b><time>00:16</time></div><p>И такой ещё к вам вопрос. Я правильно понимаю, то есть вы от обычного стажёра до, условно говоря, джуниора доходите где-то примерно за две недели во время обучения?</p></div>
+<div class="u a" id="i3-0025"><div class="uh"><b>Бариста</b><time>00:25</time></div><p>От двух недель в среднем до полутора месяцев доходят обычно бариста со стажировки до выхода как полноценный сотрудник.</p></div>
+<div class="u q" id="i3-0033"><div class="uh"><b>Интервьюер</b><time>00:33</time></div><p>Ну, но вот именно их компетенцию…</p></div>
+<div class="u a" id="i3-0035"><div class="uh"><b>Бариста</b><time>00:35</time></div><p>Набрать только опытом, то есть только временем. Набрать в основном это набивкой руки для приготовления кофе, латте-арта, чтобы получались все рисунки на кофейных напитках, и всё остальное в целом учится достаточно быстро.</p></div>
+<div class="u q" id="i3-0050"><div class="uh"><b>Интервьюер</b><time>00:50</time></div><p>То есть на данный момент единственная ваша проблема — то, что у вас маленькое помещение, пока что все стажёры, большее количество, и всё, правильно понимаю?</p></div>
+<div class="u a" id="i3-0103"><div class="uh"><b>Бариста</b><time>01:03</time></div><p>Ну да, у нас сейчас достаточно много стажёров выходит в часы такие утренние, часовые пиковые смены. Большинство стажёров, да, достаточно маленький бар и не очень удобное расположение просто в баре оборудования.</p></div>
+<div class="u q" id="i3-0119"><div class="uh"><b>Интервьюер</b><time>01:19</time></div><p>А вот система мотивации вам она вообще как-то помогает? То есть вы как-то отслеживаете, какие-то выводы делаете, или вам всё равно в целом?</p></div>
+<div class="u a" id="i3-0127"><div class="uh"><b>Бариста</b><time>01:27</time></div><p>Ну, лично мне в целом всё равно по системе мотивации. Я на неё не особо обращаю внимания.</p></div>
+<div class="u q" id="i3-0133"><div class="uh"><b>Интервьюер</b><time>01:33</time></div><p>Никак вам в прямом смысле не стимулирует вас никак работать больше?</p></div>
+<div class="u a" id="i3-0139"><div class="uh"><b>Бариста</b><time>01:39</time></div><p>Но если честно, то не очень.</p></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="analysis" class="alt">
+  <div class="wrap">
+    <h2>Анализ и меры</h2>
+    <p class="lead">Как из этих данных получились причины и меры. Полный вариант с картой процесса, целями и планом по неделям в презентации.</p>
+
+    <h3 class="sub-h">Шесть групп причин</h3>
+    <div class="tw"><table><tbody>
+      <tr><td><b>Нагрузка</b></td><td>Около 600 заказов в день при расчётных 300; до 20 заказов в работе.</td></tr>
+      <tr><td><b>Люди</b></td><td>Стажёры в пик и утром; переделки около 7 из 100: не учли пожелания, ошиблись в заказе.</td></tr>
+      <tr><td><b>Оборудование</b></td><td>Маршруты сходятся у кофемашины; в проходе 5–6 человек.</td></tr>
+      <tr><td><b>Процесс</b></td><td>Заказы приходят в очередь не по порядку (задержка оплаты); мини-пик от 4 горячих напитков.</td></tr>
+      <tr><td><b>Выдача и табло</b></td><td>12 ячеек: невыданные напитки и еда занимают их (14.12: семь).</td></tr>
+      <tr><td><b>Измерения</b></td><td>Норматив не учитывает нагрузку; в приложении 10 минут, заказ 14.12 делали 11,5.</td></tr>
+    </tbody></table></div>
+
+    <h3 class="sub-h">Пять «почему»</h3>
+    <ol class="whys">
+      <li>Почему в пик заказ готовят 6:47, а не 5:00? В работе 16–20 заказов, они ждут очереди.</li>
+      <li>Почему в работе столько заказов? Около 600 в день при расчётных 300, в пик идут пачками.</li>
+      <li>Почему бар не справляется? Он рассчитан на 300 заказов; всё идёт через кофемашину.</li>
+      <li>Почему мощность падает ещё сильнее? Переделки около 7 из 100, стажёры, теснота в проходе.</li>
+      <li>Почему переделывают заказы? В 9 отзывах «не учли пожелания» 5 раз, «ошиблись в заказе» 3 раза.</li>
+    </ol>
+    <div class="callout"><p><b>Коренные причины:</b> нагрузка вдвое выше расчётной; мощность съедают переделки и теснота у кофемашины.</p></div>
+
+    <h3 class="sub-h">Выбор мер</h3>
+    <p class="note">Оценки 1–5, 5 — лучше. Затраты: чем дешевле мера, тем выше балл. Оценки наши. В план берём меры с суммой от 11 из 15.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Мера</th><th class="r">Эффект</th><th class="r">Простота</th><th class="r">Затраты</th><th class="r">Сумма</th><th>Решение</th></tr></thead>
+      <tbody>
+      <tr><td>1. Сверка заказа перед закрытием стакана</td><td class="r">4</td><td class="r">5</td><td class="r">5</td><td class="r"><b>14</b></td><td>В план</td></tr>
+      <tr><td>2. Пиковый режим: роли, быстрая линия, полка 15 минут</td><td class="r">4</td><td class="r">3</td><td class="r">5</td><td class="r"><b>12</b></td><td>В план</td></tr>
+      <tr><td>3. Загрузка кофейни в приложении</td><td class="r">4</td><td class="r">3</td><td class="r">4</td><td class="r"><b>11</b></td><td>В план</td></tr>
+      <tr><td>4. Наставник для стажёров в пик</td><td class="r">3</td><td class="r">3</td><td class="r">3</td><td class="r"><b>9</b></td><td>Позже</td></tr>
+      <tr><td>5. Дополнительный бариста в пик</td><td class="r">4</td><td class="r">2</td><td class="r">1</td><td class="r"><b>7</b></td><td>Нет: дорого</td></tr>
+      </tbody></table></div>
+
+    <h3 class="sub-h">Три меры</h3>
+    <ul class="pts">
+      <li><b>Сверка заказа.</b> Кто закрывает стакан, сверяет его с заказом: напиток, молоко, сироп, пожелания. Показатель: доля переделок, цель вдвое меньше (сейчас около 7 из 100).</li>
+      <li><b>Пиковый режим.</b> Когда в работе больше 10 заказов, бар работает по ролям: кофемашина, помощник, выдача. Заказы из одного напитка идут вне очереди. Выдача убирает заказы старше 15 минут на полку. Показатель: доля долгих в пик; заказов старше 15 минут в ячейках.</li>
+      <li><b>Загрузка в приложении.</b> Гость видит «Сейчас» и «Обычно» по часам и время ожидания по числу заказов в работе. Показатель: доля заказов в пик; доля долгих.</li>
+    </ul>
+    <p style="margin-top:22px"><a href="drinkit-ozhidanie-zakazov.pdf">Открыть презентацию целиком, PDF</a></p>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <h2>Откуда взято каждое утверждение</h2>
+    <p class="lead">Список главных утверждений проекта. Ссылки на время ведут в нужное место расшифровки.</p>
+    <div class="tw claims"><table>
+      <thead><tr><th>Утверждение</th><th>Источник</th><th>Статус</th></tr></thead>
+      <tbody>
+<tr><td>В час пик заказ готовят в среднем 6:47 (4 замера), в спокойное время 1:47 (5 замеров). Пик дольше в 3,8 раза.</td><td>Замеры команды</td><td>Выборка малая</td></tr>
+<tr><td>Долгими отмечены 261 из 1789 заказов (14,6%) за 7–9 декабря. По дням: 14,5%, 21,1% и 8,6%.</td><td>Табло</td><td>Данные получены</td></tr>
+<tr><td>Около 74% времени заказа в пик занимает ожидание: 6:47 минус 1:47 спокойного времени, это 5:00.</td><td>Расчёт по замерам</td><td>Оценка</td></tr>
+<tr><td>В 9 отзывах с негативными тегами три темы (пожелания, ошибка в заказе, вкус) дают 11 из 14 упоминаний, 79%. Про скорость негатива нет.</td><td>Табло, отзывы</td><td>Данные получены</td></tr>
+<tr><td>Норматив фиксированный: 5 минут на напиток, 10 минут на напитки через воронку. Приложение не учитывает поток.</td><td>Интервью 1, <a href="#i1-0006">00:06</a>, <a href="#i1-0027">00:27</a></td><td>Со слов управляющей</td></tr>
+<tr><td>Таймер заказа идёт с момента, когда он пришёл на трекер, даже если его ещё не взяли в работу.</td><td>Интервью 1, <a href="#i1-0042">00:42</a></td><td>Со слов управляющей</td></tr>
+<tr><td>Мини-пик начинается примерно с четырёх горячих напитков. Пик с 12:00 до 16:00, среднее время заказа около 7 минут.</td><td>Интервью 1, <a href="#i1-0113">01:13</a>, <a href="#i1-0155">01:55</a></td><td>Со слов управляющей; наши замеры дают 6:47</td></tr>
+<tr><td>В смене 5 человек вне пика и 8–9 в пик, у каждого своя микрозадача.</td><td>Интервью 1, <a href="#i1-0208">02:08</a></td><td>Видно на записях</td></tr>
+<tr><td>Бар рассчитан на 300 заказов в день. По табло 577–618 в день, управляющая называет около 800.</td><td>Интервью 1, <a href="#i1-0306">03:06</a>; табло</td><td>Расхождение: в презентации берём данные табло</td></tr>
+<tr><td>В пик на малом пространстве тесно: 8–9 человек скорее мешают, поставить новое оборудование негде.</td><td>Интервью 1, <a href="#i1-0605">06:05</a>; Интервью 3, <a href="#i3-0103">01:03</a></td><td>Видно на записях</td></tr>
+<tr><td>Около 7 заказов из 100 переделывают с нуля, гости путают заказы.</td><td>Интервью 1, <a href="#i1-0335">03:35</a>; Интервью 3, <a href="#i3-0007">00:07</a></td><td>Со слов управляющей и бариста</td></tr>
+<tr><td>При задержке оплаты новые заказы встают в очереди перед старыми.</td><td>Интервью 1, <a href="#i1-0242">02:42</a></td><td>Со слов управляющей</td></tr>
+<tr><td>Ячеек выдачи 12. 14 декабря семь из них заняты напитками и едой, в работе 16–20 заказов, в «Готовы» 4–8.</td><td>Наблюдение команды, 14.12; табло</td><td>Фото ячеек</td></tr>
+<tr><td>Заказ № 164 лежал в «Готовы» больше 10 минут.</td><td>Видео табло, 9.12</td><td>Запись не публикуем</td></tr>
+<tr><td>Заказ команды 14.12: один напиток сделали за 11,5 минуты, приложение обещало 10.</td><td>Замер команды, 14.12</td><td>Один замер</td></tr>
+<tr><td>Латте с сиропом проходит около 8 м, капучино и американо около 4 м. В пик у машины 5–6 человек.</td><td>Фото бара, наблюдение</td><td>Расстояния оценены по фото</td></tr>
+<tr><td>Долгие заказы сократили в 4 раза за три месяца: обучение команды, мини-кофемашина, пересмотр ролей смены, контроль перерывов.</td><td>Интервью 2, <a href="#i2-0010">00:10</a>, <a href="#i2-0125">01:25</a>, <a href="#i2-0239">02:39</a></td><td>Со слов управляющей; по табло за 7–9.12 всё ещё 14,6%</td></tr>
+<tr><td>Стажёр становится полноценным сотрудником за срок от двух недель до полутора месяцев; много стажёров в утренние пики.</td><td>Интервью 3, <a href="#i3-0025">00:25</a>, <a href="#i3-0103">01:03</a></td><td>Со слов бариста</td></tr>
+<tr><td>Шаболовка входит в топ-15 Москвы по заказам и выручке, в отдельные дни больше 1000 заказов.</td><td>Интервью с управляющей, по словам команды</td><td>В расшифровках выше этого нет</td></tr>
+      </tbody></table></div>
+
+    <h3 class="sub-h">Что пока не доказано</h3>
+    <ul class="pts limits">
+      <li>В час пик у нас пока 4 замера, в спокойное время 5. Это мало, поэтому среднее 6:47 надо подтвердить на большем числе замеров.</li>
+      <li>Табло за 7–9 декабря даёт доли по дням, а разбивки по часам у нас нет. Её нужно запросить, чтобы показать пик по часам.</li>
+      <li>Расстояния на схеме спагетти оценены по фото, время по участкам не засекали.</li>
+      <li>Расшифровки интервью автоматические, в них есть неточности. Управляющая называет нагрузку около 800 заказов в день, табло показывает 577–618.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Учебный проект Высшей школы бизнеса НИУ ВШЭ по курсу «Операционный менеджмент и управление процессами». Команда: Максимов Артём, Карташян Гор, Лысюк Антонина, Мнацаканян Артур, Асенов Куаныш.</p>
+    <p>Материалы собраны в кофейне Drinkit на Шаболовке, 24 в декабре 2026. На записях лица скрыты или не различимы, звук убран, имена гостей закрыты.</p>
+    <p><a href="drinkit-ozhidanie-zakazov.pdf">Презентация, PDF</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document.documentElement;
+  function go(){d.classList.add('go')}
+  if(document.readyState==='complete')setTimeout(go,60);else window.addEventListener('load',function(){setTimeout(go,60)});
+  function openHash(){
+    var id=location.hash.slice(1); if(!id)return;
+    var el=document.getElementById(id); if(!el)return;
+    var det=el.closest('details'); if(det)det.open=true;
+    if(el.classList.contains('u')){el.classList.add('flash');var sc=function(){el.scrollIntoView({block:'center',behavior:'instant'})};setTimeout(sc,60);setTimeout(sc,500);window.addEventListener('load',function(){setTimeout(sc,100)});}
+  }
+  window.addEventListener('hashchange',openHash);openHash();
+})();
+</script>
+</body>
+</html>
